@@ -1,0 +1,12 @@
+{
+    "masa": 1e+33,
+    "alpha": 1e-45,
+    "resolucion": 4000,
+    "r_min": 5.788882010489523e-22,
+    "r_s": 1485232.053823733,
+    "archivos_generados": [
+        "colapso_m_1.0e33_alpha_1.0e-45.csv",
+        "colapso_m_1.0e33_alpha_1.0e-45.png",
+        "colapso_m_1.0e33_alpha_1.0e-45.json"
+    ]
+}
