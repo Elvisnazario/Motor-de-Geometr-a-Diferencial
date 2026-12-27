@@ -20,7 +20,7 @@ Autor:
 import sympy as sp
 from scipy.integrate import solve_ivp
 
-from geodesica import Geodesica
+from geometria.geodesica import Geodesica
 
 
 class IntegradorGeodesicas:
