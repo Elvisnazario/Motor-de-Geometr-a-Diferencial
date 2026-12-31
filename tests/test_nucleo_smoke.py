@@ -39,7 +39,18 @@ def test_minkowski_cartesiano_tiene_riemann_y_ricci_nulos():
     riemann = Riemann(variedad, conexion)
     ricci = Ricci(riemann)
 
+    componentes_riemann_antes = tuple(riemann.R)
+    componentes_ricci_antes = dict(ricci.componentes)
+
+    assert riemann.es_plano()
+    assert tuple(riemann.R) == componentes_riemann_antes
     assert ricci.es_nulo()
+    assert dict(ricci.componentes) == componentes_ricci_antes
+
+    assert ricci[(0, 0)] == 0
+    componentes_ricci_antes = dict(ricci.componentes)
+    assert ricci.es_nulo()
+    assert dict(ricci.componentes) == componentes_ricci_antes
 
     for indices in itertools.product(range(4), repeat=4):
         assert sp.simplify(riemann[indices]) == sp.S.Zero, (

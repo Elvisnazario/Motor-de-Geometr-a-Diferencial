@@ -84,7 +84,10 @@ class Ricci(Tensor):
         Devuelve True si todas las componentes son cero.
         """
 
-        return len(self.componentes) == 0
+        return all(
+            sp.simplify(componente) == 0
+            for componente in self.componentes.values()
+        )
 
     # --------------------------------------------------
     # Acceso

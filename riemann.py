@@ -80,7 +80,14 @@ class Riemann:
     # -------------------------
     def es_plano(self):
         """Detecta si la variedad es localmente plana (R = 0)."""
-        return self.R.is_zero_matrix
+        for rho in range(self.dim):
+            for sigma in range(self.dim):
+                for mu in range(self.dim):
+                    for nu in range(self.dim):
+                        if sp.simplify(self.R[rho, sigma, mu, nu]) != 0:
+                            return False
+
+        return True
 
     # -------------------------
     # REPRESENTACIÓN
